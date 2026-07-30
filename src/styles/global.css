@@ -174,14 +174,15 @@ h3 {
 }
 
 .icon-btn--danger {
-  background: var(--danger);
-  border-color: transparent;
-  color: #fff;
+  background: var(--danger-soft);
+  border-color: #fecaca;
+  color: var(--danger);
 }
 
 .icon-btn--danger:hover {
-  background: #dc2626;
-  color: #fff;
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #dc2626;
 }
 
 .icon-btn--notify {
@@ -708,11 +709,9 @@ h3 {
   display: block;
   width: auto;
   height: 40px;
-  max-width: min(180px, 100%);
+  max-width: min(200px, 100%);
   object-fit: contain;
   object-position: left center;
-  /* logoimg.png is blue on black — hide black on white UI */
-  mix-blend-mode: lighten;
 }
 
 .brand--compact .brand__logo {
@@ -722,7 +721,7 @@ h3 {
 
 .login-card .brand__logo {
   height: 48px;
-  max-width: 210px;
+  max-width: 230px;
 }
 
 /* Layout */
@@ -999,7 +998,20 @@ h3 {
 .row-actions--table {
   flex-wrap: nowrap;
   justify-content: flex-start;
-  min-width: 120px;
+  gap: 0.55rem;
+  min-width: 108px;
+}
+
+.row-actions--table .icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.row-actions--table .icon-btn svg {
+  width: 14px;
+  height: 14px;
 }
 
 .segmented {
@@ -1125,8 +1137,9 @@ h3 {
 
 .data-table th:nth-child(7),
 .data-table td:nth-child(7) {
-  width: 130px;
+  width: 128px;
   white-space: nowrap;
+  padding-right: 0.85rem;
 }
 
 .data-table th {
@@ -1413,6 +1426,73 @@ h3 {
   color: var(--text-muted);
 }
 
+/* Pagination */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.pagination__meta {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.pagination__meta strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.pagination__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pagination__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: 34px;
+  padding: 0 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.pagination__btn:hover:not(:disabled) {
+  background: var(--primary-soft);
+  border-color: #c7d2fe;
+  color: var(--primary);
+}
+
+.pagination__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pagination__page {
+  min-width: 6.5rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
 /* Login */
 .login-page {
   min-height: 100vh;
@@ -1424,7 +1504,6 @@ h3 {
 }
 
 .login-page__art {
-  background: #000;
   display: grid;
   place-items: center;
   padding: 2.5rem 2rem;
@@ -1432,8 +1511,9 @@ h3 {
 }
 
 .login-page__illustration {
-  width: min(360px, 85%);
+  width: min(480px, 90%);
   height: auto;
+  max-height: min(78vh, 620px);
   object-fit: contain;
 }
 
@@ -1565,12 +1645,13 @@ h3 {
   }
 
   .login-page__art {
-    min-height: 220px;
+    min-height: 240px;
     padding: 1.5rem;
   }
 
   .login-page__illustration {
-    width: min(240px, 70%);
+    width: min(280px, 75%);
+    max-height: 210px;
   }
 
   .user-menu__meta {

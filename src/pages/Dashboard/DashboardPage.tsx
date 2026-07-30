@@ -10,6 +10,7 @@ import {
   Input,
   Modal,
   PageLoader,
+  Pagination,
   Select,
 } from '@/components/ui'
 import { deleteTest, getTests } from '@/api'
@@ -24,6 +25,8 @@ import {
   getStatusClass,
 } from '@/utils/helpers'
 
+const PAGE_SIZE = 8
+
 export function DashboardPage() {
   const navigate = useNavigate()
   const [tests, setTests] = useState<Test[]>([])
@@ -31,6 +34,7 @@ export function DashboardPage() {
   const [error, setError] = useState('')
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('')
+  const [page, setPage] = useState(1)
   const [deleteId, setDeleteId] = useState<string | null>(null)
   const [deleting, setDeleting] = useState(false)
 
@@ -65,6 +69,21 @@ export function DashboardPage() {
       return matchesSearch && matchesStatus
     })
   }, [tests, search, statusFilter])
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
+
+  useEffect(() => {
+    setPage(1)
+  }, [search, statusFilter])
+
+  useEffect(() => {
+    if (page > totalPages) setPage(totalPages)
+  }, [page, totalPages])
+
+  const paginated = useMemo(() => {
+    const start = (page - 1) * PAGE_SIZE
+    return filtered.slice(start, start + PAGE_SIZE)
+  }, [filtered, page])
 
   const handleDelete = async () => {
     if (!deleteId) return
@@ -146,7 +165,7 @@ export function DashboardPage() {
                 </tr>
               </thead>
               <tbody>
-                {filtered.map((test) => (
+                {paginated.map((test) => (
                   <tr key={test.id}>
                     <td>
                       <strong>{test.name}</strong>
@@ -171,7 +190,7 @@ export function DashboardPage() {
                           aria-label="View"
                           title="View"
                         >
-                          <Eye size={16} />
+                          <Eye size={14} />
                         </Link>
                         <Link
                           className="icon-btn icon-btn--edit"
@@ -179,7 +198,7 @@ export function DashboardPage() {
                           aria-label="Edit"
                           title="Edit"
                         >
-                          <Pencil size={16} />
+                          <Pencil size={14} />
                         </Link>
                         <button
                           type="button"
@@ -188,7 +207,7 @@ export function DashboardPage() {
                           aria-label="Delete"
                           title="Delete"
                         >
-                          <Trash2 size={16} />
+                          <Trash2 size={14} />
                         </button>
                       </div>
                     </td>
@@ -199,7 +218,7 @@ export function DashboardPage() {
           </div>
 
           <div className="card-grid mobile-only">
-            {filtered.map((test) => (
+            {paginated.map((test) => (
               <article key={test.id} className="test-card">
                 <div className="test-card__top">
                   <h3>{test.name}</h3>
@@ -239,6 +258,14 @@ export function DashboardPage() {
               </article>
             ))}
           </div>
+
+          <Pagination
+            page={page}
+            totalPages={totalPages}
+            totalItems={filtered.length}
+            pageSize={PAGE_SIZE}
+            onPageChange={setPage}
+          />
         </>
       )}
 
